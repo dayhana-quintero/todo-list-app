@@ -1,0 +1,17 @@
+:root {
+  --font-family-base: "Poppins", sans-serif;
+
+  --color-primary: #e0218a;
+  --color-secondary: #ffb6c1;
+  --color-dark: #0d0d0d;
+  --color-light: #ffffff;
+
+  --color-primary-soft: rgba(224, 33, 138, 0.12);
+  --color-secondary-soft: rgba(255, 182, 193, 0.4);
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-light);
+  color: var(--color-dark);
+}

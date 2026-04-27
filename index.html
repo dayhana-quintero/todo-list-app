@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplicacion web para gestionar tareas diarias."
+    />
+    <title>To-Do List App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app-shell">
+    <header class="border-bottom">
+      <nav class="navbar navbar-expand-lg app-navbar">
+        <div class="container py-2">
+          <span class="navbar-brand mb-0 h1 fw-bold">To-Do List App</span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8">
+            <section class="text-center mb-4">
+              <p class="app-eyebrow text-uppercase fw-semibold mb-2">Organiza tu dia</p>
+              <h1 class="display-6 fw-bold">Gestiona tus tareas de forma simple</h1>
+              <p class="lead mb-0">
+                Agrega, completa, edita y elimina tareas desde una sola vista.
+              </p>
+            </section>
+
+            <section class="card shadow-sm border-0 app-card mb-4">
+              <div class="card-body p-4">
+                <form id="task-form" class="row g-3" novalidate>
+                  <div class="col-12 col-md-9">
+                    <label for="task-input" class="form-label">Nueva tarea</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-lg"
+                      id="task-input"
+                      name="task"
+                      placeholder="Escribe una tarea"
+                      aria-describedby="task-help task-feedback"
+                      required
+                    />
+                    <div id="task-help" class="form-text">
+                      El campo es obligatorio para crear una tarea.
+                    </div>
+                    <div id="task-feedback" class="invalid-feedback">
+                      Ingresa una tarea antes de continuar.
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-3 d-grid">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary btn-lg app-btn-primary">
+                      Agregar
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section class="card shadow-sm border-0 app-card">
+              <div
+                class="card-header app-card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2"
+              >
+                <div>
+                  <h2 class="h5 mb-1">Mis tareas</h2>
+                  <p class="text-body-secondary mb-0">
+                    Administra tus pendientes del dia.
+                  </p>
+                </div>
+                <span id="task-counter" class="badge rounded-pill app-badge">
+                  0 tareas
+                </span>
+              </div>
+
+              <div class="card-body p-0">
+                <div id="empty-state" class="p-4 text-center app-empty-state">
+                  <p class="mb-0 text-body-secondary">
+                    Aun no hay tareas registradas. Agrega la primera para empezar.
+                  </p>
+                </div>
+
+                <ul id="task-list" class="list-group list-group-flush d-none">
+                  <!-- Las tareas se renderizan dinamicamente desde ui.js -->
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <template id="task-item-template">
+      <li
+        class="list-group-item d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 py-3"
+      >
+        <div class="d-flex align-items-start gap-3 flex-grow-1">
+          <div class="form-check mt-1">
+            <input class="form-check-input" type="checkbox" />
+          </div>
+          <div class="flex-grow-1">
+            <p class="task-text mb-1 fw-medium"></p>
+            <small class="text-body-secondary">Tarea pendiente</small>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-dark btn-sm app-btn-outline">
+            Editar
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-dark btn-sm app-btn-outline app-delete-trigger"
+          >
+            Eliminar
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <div
+      class="modal fade"
+      id="delete-task-modal"
+      tabindex="-1"
+      aria-labelledby="delete-task-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content app-modal">
+          <div class="modal-header border-0 pb-0">
+            <div>
+              <p class="app-eyebrow text-uppercase fw-semibold mb-2">Confirmar accion</p>
+              <h2 id="delete-task-modal-title" class="modal-title h4 mb-0">
+                Eliminar tarea
+              </h2>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+
+          <div class="modal-body pt-3">
+            <div class="app-modal-icon mb-3" aria-hidden="true">!</div>
+            <p class="mb-2">
+              Estas a punto de eliminar esta tarea de tu lista.
+            </p>
+            <p class="text-body-secondary mb-0">
+              <span id="delete-task-modal-name" class="fw-semibold text-dark"></span>
+            </p>
+          </div>
+
+          <div class="modal-footer border-0 pt-0">
+            <button
+              type="button"
+              class="btn btn-outline-dark app-btn-outline"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary app-btn-primary"
+              id="confirm-delete-task-button"
+            >
+              Si, eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

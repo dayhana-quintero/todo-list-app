@@ -1,0 +1,135 @@
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, var(--color-secondary-soft) 0%, var(--color-light) 22%),
+    var(--color-light);
+}
+
+.app-navbar {
+  background-color: var(--color-light);
+}
+
+.app-navbar .navbar-brand {
+  color: var(--color-dark);
+}
+
+.app-eyebrow {
+  color: var(--color-primary);
+  letter-spacing: 0.08em;
+}
+
+.app-card {
+  background-color: var(--color-light);
+  border: 1px solid var(--color-secondary-soft);
+  border-radius: 1.25rem;
+}
+
+.app-card-header {
+  background-color: var(--color-light);
+  border-bottom: 1px solid var(--color-secondary-soft);
+  border-top-left-radius: 1.25rem;
+  border-top-right-radius: 1.25rem;
+}
+
+.app-btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-dark);
+  --bs-btn-hover-border-color: var(--color-dark);
+  --bs-btn-active-bg: var(--color-dark);
+  --bs-btn-active-border-color: var(--color-dark);
+  --bs-btn-focus-shadow-rgb: 224, 33, 138;
+  --bs-btn-color: var(--color-light);
+}
+
+.app-btn-outline {
+  --bs-btn-color: var(--color-dark);
+  --bs-btn-border-color: var(--color-secondary);
+  --bs-btn-hover-bg: var(--color-primary-soft);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-dark);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-light);
+  --bs-btn-focus-shadow-rgb: 224, 33, 138;
+}
+
+.app-badge {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+.app-empty-state {
+  background-color: var(--color-primary-soft);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem var(--color-primary-soft);
+}
+
+.form-check-input {
+  border-color: var(--color-secondary);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem var(--color-primary-soft);
+}
+
+.task-completed {
+  background-color: var(--color-primary-soft);
+}
+
+.task-completed .task-text {
+  color: var(--color-dark);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 0.125rem;
+}
+
+.task-editing {
+  background-color: var(--color-secondary-soft);
+}
+
+.app-btn-save {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-dark);
+  --bs-btn-hover-border-color: var(--color-dark);
+  --bs-btn-active-bg: var(--color-dark);
+  --bs-btn-active-border-color: var(--color-dark);
+  --bs-btn-color: var(--color-light);
+}
+
+.app-edit-input {
+  min-height: calc(1.5em + 0.75rem + 2px);
+}
+
+.app-modal {
+  border: 1px solid var(--color-secondary-soft);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 4rem rgba(13, 13, 13, 0.18);
+}
+
+.app-modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.modal .btn-close:focus {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-soft);
+}
