@@ -120,4 +120,3 @@ Este documento sirve para llevar el control del progreso del proyecto.
 
 * Marcar con [x] cuando una tarea este completa
 * La IA puede usar este archivo para guiar el desarrollo paso a paso
-//
